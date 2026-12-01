@@ -1,0 +1,170 @@
+/**
+ * Shared resume content, used by the resume page variants.
+ * Dates are ISO-like strings ("2023-04" or "2019") so each page can format them its own way.
+ */
+
+export interface Period {
+  from: string;
+  to?: string;
+}
+
+export interface Education {
+  degree: string;
+  field: string;
+  institution: string;
+  place: string;
+  honours?: string;
+  period: Period;
+}
+
+export interface Experience {
+  title: string;
+  /** Short qualifier shown under or beside the title. */
+  context?: string;
+  kind: 'work' | 'thesis';
+  period: Period;
+  bullets: string[];
+}
+
+export interface Project {
+  title: string;
+  year: string;
+  summary: string;
+}
+
+export interface Publication {
+  authors: string;
+  year: string;
+  title: string;
+  journal: string;
+  volume: string;
+  pages: string;
+  doi: string;
+}
+
+export const person = {
+  name: 'Seán Gies',
+  tagline: 'Computational neuroscience & machine learning',
+  github: 'https://github.com/seang123',
+  site: 'https://seang123.github.io',
+};
+
+export const summary =
+  'Computational neuroscientist working where biophysics meets machine learning. ' +
+  'For the past three years at Synaptica I have built methods to study ion channels, ' +
+  'from deep-learning models that classify the functional effect of single mutations ' +
+  'to fast Markov-model simulators.';
+
+export const education: Education[] = [
+  {
+    degree: 'Research MSc',
+    field: 'Computational Neuroscience',
+    institution: 'Radboud University',
+    place: 'Nijmegen',
+    honours: 'cum laude',
+    period: { from: '2020', to: '2022' },
+  },
+  {
+    degree: 'BSc',
+    field: 'Artificial Intelligence',
+    institution: 'Radboud University',
+    place: 'Nijmegen',
+    period: { from: '2016', to: '2020' },
+  },
+];
+
+export const experience: Experience[] = [
+  {
+    title: 'Synaptica',
+    kind: 'work',
+    period: { from: '2023-04', to: '2026-11' },
+    bullets: [
+      'Published a peer-reviewed paper on predicting the functional effect of missense variants in ion-channel genes with a protein language model.',
+      'Built a full-stack web application that serves as a community tool for standardizing medical reports on genetic mutations.',
+      'Developed a state-of-the-art JAX library for Markov-model simulation and optimization with black-box optimization algorithms.',
+      'Developed a biophysical neuron-optimization framework on the Arbor library for fast, GPU-based simulation.',
+    ],
+  },
+  {
+    title: 'Research Assistant',
+    kind: 'work',
+    period: { from: '2020-05', to: '2022-12' },
+    bullets: [
+      'Collected fMRI data for an ongoing neuroimaging study.',
+      'Automated repetitive, time-consuming data entry, cleaning and transfer tasks.',
+      'Produced data reports on the progress of the study.',
+    ],
+  },
+  {
+    title: 'Master’s Thesis',
+    context: 'Decoding language from the brain',
+    kind: 'thesis',
+    period: { from: '2021-02', to: '2022-08' },
+    bullets: [
+      'Trained state-of-the-art language models to generate natural-language descriptions of viewed stimuli from brain recordings.',
+      'Designed dynamic-flow deep neural networks that combine vision and language processing.',
+      'Trained the models on large (> 50 GB) datasets.',
+    ],
+  },
+  {
+    title: 'Bachelor’s Thesis',
+    context: 'Bayesian adaptive sampling',
+    kind: 'thesis',
+    period: { from: '2019-09', to: '2020-01' },
+    bullets: [
+      'Implemented a Bayesian adaptive sampling method for optimal stimulus selection in experiments.',
+      'The method maximizes the information gained from each sample, reducing the number of trials needed for statistically significant results.',
+    ],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    title: 'Cloud data pipeline',
+    year: '2019',
+    summary:
+      'Built a pipeline that simplifies storing data across Google Cloud Storage and AWS S3; acted as Scrum master for the team.',
+  },
+  {
+    title: 'Brain–computer interfacing',
+    year: '2019',
+    summary: 'Recorded real-world EEG data from fellow students and analysed it for a BCI spelling task.',
+  },
+  {
+    title: 'Recommender system',
+    year: '2019',
+    summary: 'Implemented a recommender system on a large, real-world shopping dataset.',
+  },
+];
+
+export const publications: Publication[] = [
+  {
+    authors: 'Gies, S., Alishbayli, A., Tiesinga, P.H.E. et al.',
+    year: '2026',
+    title: 'Functional effect predictions for ion channel missense variants using a protein language model',
+    journal: 'Journal of Human Genetics',
+    volume: '71',
+    pages: '595–604',
+    doi: '10.1038/s10038-026-01484-9',
+  },
+];
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2023-04" → "Apr 2023", "2019" → "2019". */
+export function monthYear(date: string): string {
+  const [y, m] = date.split('-');
+  return m ? `${MONTHS[Number(m) - 1]} ${y}` : y;
+}
+
+export const year = (date: string) => date.split('-')[0];
+
+/** Format a period with an en dash, e.g. "Apr 2023 – Nov 2026" or "2016–2020". */
+export function formatPeriod(p: Period, style: 'month' | 'year' = 'month'): string {
+  const f = style === 'year' ? year : monthYear;
+  const from = f(p.from);
+  if (!p.to) return `${from} – present`;
+  const to = f(p.to);
+  if (from === to) return from;
+  return style === 'year' ? `${from}–${to}` : `${from} – ${to}`;
+}

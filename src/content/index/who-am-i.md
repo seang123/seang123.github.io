@@ -10,7 +10,7 @@ Welcome to my corner of the web :)
 
 <br>
 
-Our brains have billions of neurons, firing away to give us life. 
+Our brains have billions of neurons, firing to give us life. <br>
 Each neuron dotted with millions of tiny channels covering approximately 200 functional groups.
 
 <br>
