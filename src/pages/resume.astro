@@ -90,8 +90,8 @@ const span = (from: string, to?: string) =>
                     <div class="when">{p.year}</div>
                     <div class="what">
                         <p class="ref">
-                            <span class="me">Gies, S.</span
-                            >{p.authors.replace(/^Gies, S\./, "")}{" "}
+                            <span class="me">Gies, S.</span>
+                            {p.authors.replace(/^Gies, S\./, "")}{" "}
                             <a href={`https://doi.org/${p.doi}`}>{p.title}</a>.{" "}
                             <em>{p.journal}</em> {p.volume}, {p.pages}.
                         </p>
@@ -160,7 +160,7 @@ const span = (from: string, to?: string) =>
             ))}
         </section>
 
-        <section class="block">
+        <!--<section class="block">
             <h2>Projects</h2>
             {projects.map((p) => (
                 <div class="row tight">
@@ -172,7 +172,7 @@ const span = (from: string, to?: string) =>
                     </div>
                 </div>
             ))}
-        </section>
+        </section>-->
     </div>
 </Layout>
 
