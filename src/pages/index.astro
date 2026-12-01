@@ -1,123 +1,157 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Main from '../components/Main.astro';
-import { getEntry, render } from 'astro:content';
+/**
+ * Home page: a short letter in large type, with no sections or lists.
+ * Everything (résumé, projects, articles) is reached through links in the prose.
+ */
+import "@fontsource-variable/eb-garamond";
+import "@fontsource-variable/eb-garamond/wght-italic.css";
+import Layout from "../layouts/Layout.astro";
+import { listArticleSummaries } from "../lib/asciidoc";
+import { person, publications } from "../data/resume";
 
-const whoAmI = await getEntry('index', 'who-am-i');
-
-if (!whoAmI) {
-  throw new Error('Missing index content: who-am-i');
-}
-
-const { Content } = await render(whoAmI);
+const articles = await listArticleSummaries();
 const base = import.meta.env.BASE_URL;
+const paper = publications[0];
+
+const fmtDate = (d?: string) =>
+    d
+        ? new Date(d).toLocaleDateString("en-GB", {
+              month: "long",
+              year: "numeric",
+          })
+        : "";
 ---
-<Layout title="Sean Gies">
-  <Main>
-    <div class='hero-name'>
-      <a href={base}>seán gies</a>
-    </div>
-    <div class='who-am-i'>
-      <Content />
-    </div>
 
-    <div class='links'>
-      <a href={`${base}resume`}>Resume</a>
-    </div>
+<Layout title={person.name}>
+    <main class="letter">
+        <p class="opening">
+            <span class="caps"
+                >Hello, I’m <span class="accented">Seán Gies</span></span
+            >, a computational neuroscientist working where biophysics meets
+            machine learning.
+        </p>
 
-    <div class='publications'>
-      <p class='pub-title'>Publications</p>
-      <span>Gies, S., Alishbayli, A., Tiesinga, P.H.E. et al. Functional effect predictions for ion channel missense variants using a protein language model. J Hum Genet 71, 595–604 (2026). <a href="https://doi.org/10.1038/s10038-026-01484-9">https://doi.org/10.1038/s10038-026-01484-9</a></span>
-    </div>
-  </Main>
+        <p>
+            Our brains run on billions of neurons, each dotted with millions of
+            tiny ion channels. Understanding the function of these channels is
+            critical in tackling a host of neurodegenerative diseases. For the
+            past three years at <a href="https://synaptica.nl">Synaptica</a> I
+            have built computational methods to study them: a protein language
+            model based
+            <a href={`https://doi.org/${paper.doi}`}>classifier</a> that
+            predicts the functional effect of a single mutation, a{" "}
+            <span class="caps">JAX</span> library for simulating and fitting
+            channel Markov models, and a <span class="caps">GPU</span
+            >-based framework for optimizing biophysical neuron models.
+        </p>
+
+        <p>
+            Before that I studied artificial intelligence and computational
+            neuroscience at Radboud University, where my master’s thesis was
+            focused on generating natural language descriptions of visual
+            stimuli presented to a person based solely on recorded fMRI data.
+        </p>
+
+        <!--<p>
+            Lately I've been working on some articles.
+            {articles.length === 1 ? "Most recently, " : "Most recently: "}
+            {articles.map((a, i) => (
+                <Fragment>
+                    {i > 0 && (i === articles.length - 1 ? " and " : ", ")}
+                    <a href={`${base}articles/${a.slug}`} class="work">
+                        {a.title}
+                    </a>
+                    {a.date && <span class="when"> ({fmtDate(a.date)})</span>}
+                </Fragment>
+            ))}
+            .
+        </p>-->
+
+        <p>
+            You can read my full <a href={`${base}resume`}>résumé</a>, or find
+            my code on
+            <a href={person.github}>GitHub</a>.
+        </p>
+
+        <p class="signoff">— Seán</p>
+    </main>
 </Layout>
 
+<style is:global>
+    html {
+        background: #faf8f3;
+        font-size: 16px;
+    }
+</style>
+
 <style>
+    .letter {
+        --ink: #24211d;
+        --muted: #8c8579;
+        --rule: #e7e3dc;
+        --accent: #b3123a;
 
-  .hero-name {
-    font-family: 'EB Garamond', helvetica, Georgia, serif;
-    padding: 4rem 0;
-    font-size: 2.5rem;
-  }
-  .hero-name a,
-  .hero-name a:hover,
-  .hero-name a:visited,
-  .hero-name a:active{
-    color: inherit;
-    text-decoration: none;
-  }
+        color: var(--ink);
+        font-family: "EB Garamond Variable", "EB Garamond", Georgia, serif;
+        font-size: clamp(1.2rem, 1rem + 0.9vw, 1.5rem);
+        font-variant-numeric: oldstyle-nums;
+        hyphens: manual;
+        line-height: 1.6;
+        margin: 0 auto;
+        max-width: 32rem;
+        padding: clamp(4rem, 14vh, 9rem) 1.25rem 6rem;
+        text-wrap: pretty;
+    }
 
-  .who-am-i{
-    font-family: 'Public Sans', helvetica, Georgia, serif;
-  }
-  .who-am-i :global(p) {
-    margin: 0.75rem 0;
-  }
+    p {
+        margin: 0 0 1.15em;
+    }
 
-  .links{
-    padding: 4rem 0;
-  }
+    .opening {
+        font-size: 1.12em;
+        line-height: 1.5;
+        margin-bottom: 1.5em;
+    }
 
-  .pub-title{
-    font-family: 'EB Garamond', helvetica, Georgia, serif;
-    font-size: 2rem;
-  }
-  .publications{
-    padding: 4rem 0;
-  }
+    .caps {
+        font-variant-caps: all-small-caps;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+    .accented {
+        color: var(--accent);
+    }
 
-  /*.links a{
-    color: inherit;
-    text-decoration: none;
-  }*/
+    .emphasis {
+        font-weight: 500;
+        font-style: italic;
+    }
 
-  /* --- OLD --- */
-  /*.summary {
-    border-bottom: 1px solid #ddd;
-    font-size: 1.2rem;
-    margin: 10rem;
-    padding: 0 0 1.5rem;
-  }
+    /* Double underline: the text's own underline plus a pale hairline border
+       just below it. On hover the link, underline and border all turn crimson. */
+    a {
+        border-bottom: 1px solid var(--rule);
+        color: var(--ink);
+        text-decoration: underline;
+        transition:
+            color 120ms,
+            border-color 120ms;
+    }
+    a:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
 
-  .summary:last-of-type {
-    border-bottom: 0;
-    margin: 0;
-    padding: 1rem;
-  }
+    .work {
+        font-style: italic;
+    }
 
-  .summary a {
-    color: #555;
-    display: block;
-    text-decoration: none;
-  }
+    .when {
+        color: var(--muted);
+    }
 
-  .summary a:hover,
-  .summary a:focus,
-  .summary a:active,
-  .summary a:hover > *,
-  .summary a:focus > *,
-  .summary a:active > * {
-    color: #666;
-  }
-
-  .summary:hover {
-    background-color: rgb(216, 219, 223);
-    border-radius: 8px;
-  }
-
-  .summary h2 {
-    font-size: 1.2em;
-    line-height: inherit;
-    margin: 0 0 .416667em;
-  }
-
-  .summary p {
-    margin: .5em 0;
-  }
-
-  .meta > * {
-    color: #999;
-    font-family: helvetica, arial, sans-serif;
-    margin: 0 .625em 0 0;
-  }*/
+    .signoff {
+        font-style: italic;
+        margin-top: 2em;
+    }
 </style>

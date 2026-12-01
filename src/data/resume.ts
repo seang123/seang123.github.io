@@ -78,7 +78,7 @@ export const experience: Experience[] = [
       'Published a peer-reviewed paper on predicting the functional effect of missense variants in ion-channel genes with a protein language model.',
       'Collaborated on a full-stack web application that serves as a community tool for standardizing medical reports on genetic mutations.',
       'Developed a state-of-the-art JAX library for Markov-model simulation and optimization using black-box optimization algorithms.',
-      'Developed a biophysical neuron-optimization framework around the Arbor library for fast, GPU-based simulation.',
+      'Developed a biophysical neuron-optimization framework around the Arbor library for fast, GPU-based simulation. Using an AI driven development approach.',
       'Worked on a bioinformatics pipeline to extract and combine information across a range of primary source databases.'
     ],
   },

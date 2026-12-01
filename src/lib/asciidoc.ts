@@ -34,6 +34,32 @@ export function listArticles(): string[] {
     .map((f) => f.replace(/\.adoc$/, '').split(path.sep).join('/'));
 }
 
+export interface ArticleSummary {
+  slug: string;
+  title: string;
+  date?: string;
+  description?: string;
+}
+
+/** Title, date and description of every article (header only, no conversion), newest first. */
+export async function listArticleSummaries(): Promise<ArticleSummary[]> {
+  const summaries = await Promise.all(
+    listArticles().map(async (slug) => {
+      const doc = await loadFile(path.join(ARTICLES_DIR, `${slug}.adoc`), {
+        safe: 'safe',
+        parse_header_only: true,
+      });
+      return {
+        slug,
+        title: doc.getDocumentTitle() as string,
+        date: (doc.getAttribute('date') ?? doc.getAttribute('revdate')) as string | undefined,
+        description: doc.getAttribute('description') as string | undefined,
+      };
+    }),
+  );
+  return summaries.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+}
+
 /** Parse + convert an article. Called at request time in dev, so every reload sees the latest file. */
 export async function renderArticle(slug: string) {
   const file = path.join(ARTICLES_DIR, `${slug}.adoc`);
