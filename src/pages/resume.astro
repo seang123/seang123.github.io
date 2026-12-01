@@ -1,143 +1,459 @@
 ---
+/**
+ * Resume: an academic CV on a strict two-column grid: dates in a left margin column,
+ * content on the right, hairline rules, Garamond paired with small Public Sans labels.
+ * Built to print cleanly to a single A4 / Letter page ("Save as PDF").
+ */
+import "@fontsource-variable/eb-garamond";
+import "@fontsource-variable/eb-garamond/wght-italic.css";
 import Layout from "../layouts/Layout.astro";
-import Main from "../components/Main.astro";
-import ResumeEntry from "../components/ResumeEntry.astro";
-
-const education = [
-  {
-    title: "Research MSc Computational Neuroscience (Cum Laude)",
-    subtitle: "Radboud University, Nijmegen",
-    dateRange: "2020–2022",
-    bullets: [],
-  },
-  {
-    title: "BSc Artificial Intelligence",
-    subtitle: "Radboud University, Nijmegen",
-    dateRange: "2016–2020",
-    bullets: [],
-  },
-];
-
-const experience = [
-  {
-    title: "Synaptica",
-    dateRange: "April '23 - Nov '26",
-    bullets: [
-      "Published a research paper on the classification of functional effects of single-nucleotide-variants in ion channel genes.",
-      "Built a full-stack website as a community tool to help standarize the writing of medical reports on genetic mutations.",
-      "Developed a state of the art jax-based library for markov model simulation and optimization using black box optimization algorithms.",
-      "Developed a biophysical neuron optimization framework utilizing the Arbor library to fast GPU based simulations.",
-    ],
-  },
-  {
-    title: "Research Assistant",
-    dateRange: "May '20 – Dec '22",
-    bullets: [
-      "Performed fMRI data collection.",
-      "Automated repetitive time-consuming data entry, cleaning, and transfer tasks.",
-      "Generated informative data reports on the current state of the study.",
-    ],
-  },
-  {
-    title: "Masters' Thesis",
-    dateRange: "Feb '21 – Aug '22",
-    bullets: [
-      "Trained SOTA language models to generate natural language descriptions of viewed stimuli from brain data recordings.",
-      "This required complex dynamic-flow deep neural networks, combining vision and language processing.",
-      "The models were trained on large (> 50GB) datasets.",
-    ],
-  },
-  {
-    title: "Bachelors' Thesis",
-    dateRange: "Sep '19 – Jan '20",
-    bullets: [
-      "Implemented a Bayesian adaptive sampling method, used to for otimal stimuli selection in experiments.",
-      "This method maximises the information gained during each sampling of a distribution.",
-      "Reduces the number of experimental trials needed to collect statistically significant results.",
-    ],
-  },
-  {
-    title: "Data Pipeline",
-    dateRange: "2019",
-    bullets: [
-      "Developed a data pipeline to simplify storing data across multiple cloud services.",
-      "Integrated google cloud and AWS s3 file storage.",
-      "Acted as scrum master during the project.",
-    ],
-  },
-  {
-    title: "Brain-computer interfacing",
-    dateRange: "2019",
-    bullets: [
-      "Recorded real-world BCI data from other students.",
-      "Analysed data from a spelling task using the EEG headset.",
-    ],
-  },
-  {
-    title: "Big Data",
-    dateRange: "2019",
-    bullets: [
-      "Implemented a recommender-system of a large real-world shopping dataset.",
-    ],
-  },
-];
+import {
+    person,
+    education,
+    experience,
+    projects,
+    publications,
+    formatPeriod,
+    year,
+} from "../data/resume";
 
 const base = import.meta.env.BASE_URL;
+const work = experience.filter((e) => e.kind === "work");
+const theses = experience.filter((e) => e.kind === "thesis");
+const span = (from: string, to?: string) =>
+    to && year(to) !== year(from) ? `${year(from)}–${year(to)}` : year(from);
 ---
 
-<Layout title="SG Resume">
-  <Main wide>
-    <a href={base} class="back-button">back</a>
-    <article class="single" itemscope>
-      <h1 itemprop="headline" class="headline">Resume</h1>
+<Layout title={`${person.name} — CV`}>
+    <div class="sheet">
+        <nav class="toolbar">
+            <a href={base}>← Home</a>
+            <button type="button" onclick="window.print()">
+                Print / Save as PDF
+            </button>
+        </nav>
 
-      <h2 class="section-heading"><span>Education</span></h2>
-      {education.map((entry) => <ResumeEntry {...entry} />)}
+        <header class="masthead">
+            <div>
+                <h1>{person.name}</h1>
+                <p class="tagline">{person.tagline}</p>
+            </div>
+            <ul class="contact">
+                <li>
+                    <span class="label">Web</span>
+                    <a href={base}>seang123.github.io</a>
+                </li>
+                <li>
+                    <span class="label">Code</span>
+                    <a href={person.github}>github.com/seang123</a>
+                </li>
+            </ul>
+        </header>
 
-      <h2 class="section-heading"><span>Experience</span></h2>
-      {experience.map((entry) => <ResumeEntry {...entry} />)}
-    </article>
-  </Main>
+        <section class="block">
+            <h2>Education</h2>
+            {education.map((e) => (
+                <div class="row">
+                    <div class="when">{span(e.period.from, e.period.to)}</div>
+                    <div class="what">
+                        <p class="head">
+                            <strong>
+                                {e.degree} {e.field}
+                            </strong>
+                            {e.honours && <span class="tag">{e.honours}</span>}
+                        </p>
+                        <p class="where">
+                            {e.institution}, {e.place}
+                        </p>
+                    </div>
+                </div>
+            ))}
+        </section>
+
+        <section class="block">
+            <h2>Publications</h2>
+            {publications.map((p) => (
+                <div class="row">
+                    <div class="when">{p.year}</div>
+                    <div class="what">
+                        <p class="ref">
+                            <span class="me">Gies, S.</span>
+                            {p.authors.replace(/^Gies, S\./, "")}{" "}
+                            <a href={`https://doi.org/${p.doi}`}>{p.title}</a>.{" "}
+                            <em>{p.journal}</em> {p.volume}, {p.pages}.
+                        </p>
+                    </div>
+                </div>
+            ))}
+        </section>
+
+        <section class="block">
+            <h2>Experience</h2>
+            {work.map((e) => (
+                <div class="row">
+                    <div class="when">
+                        {span(e.period.from, e.period.to)}
+                        <span class="months">{formatPeriod(e.period)}</span>
+                    </div>
+                    <div class="what">
+                        <span class="head">
+                            <strong>{e.title}</strong>
+                        </span>
+                        <span class="context company"> — {e.company}</span>
+                        <ul>
+                            {e.bullets.map((b) => (
+                                <li>{b}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            ))}
+        </section>
+
+        <section class="block">
+            <h2>Theses</h2>
+            {theses.map((e) => (
+                <div class="row">
+                    <div class="when">
+                        {span(e.period.from, e.period.to)}
+                        <span class="months">{formatPeriod(e.period)}</span>
+                    </div>
+                    <div class="what">
+                        <p class="head">
+                            <strong>{e.title}</strong>
+                            {e.context && (
+                                <em class="context"> — {e.context}</em>
+                            )}
+                        </p>
+                        <ul>
+                            {e.bullets.map((b) => (
+                                <li>{b}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            ))}
+        </section>
+
+        <section class="block">
+            <h2>Projects</h2>
+            {projects.map((p) => (
+                <div class="row tight">
+                    <div class="when">{p.year}</div>
+                    <div class="what">
+                        <p>
+                            <strong>{p.title}.</strong> {p.summary}
+                        </p>
+                    </div>
+                </div>
+            ))}
+        </section>
+    </div>
 </Layout>
 
+<style is:global>
+    html {
+        background: #ecebe7;
+        font-size: 16px;
+    }
+    @media print {
+        html {
+            background: #fff;
+        }
+        /* A zero page margin leaves the browser no room for its own header and
+         footer (title, URL, date, page numbers); the sheet's padding becomes the
+         margin instead, repeated on every page via box-decoration-break. */
+        @page {
+            margin: 0;
+            size: A4;
+        }
+    }
+</style>
+
 <style>
-  .headline {
-    font-family: "EB Garamond", helvetica;
-  }
+    .sheet {
+        --ink: #1c1c1e;
+        --muted: #6d6a65;
+        --rule: #d6d2ca;
+        --accent: #1f3a5f;
+        --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+        --serif: "EB Garamond Variable", "EB Garamond", Georgia, serif;
+        --date-col: 8.5rem;
 
-  .section-heading {
-    color: #292929;
-    font-family: "EB Garamond", helvetica, sans-serif;
-    letter-spacing: 0.04em;
-    margin: 2.5rem 0 1.5rem;
-    position: relative;
-  }
+        background: #fffefb;
+        box-shadow:
+            0 1px 2px rgb(0 0 0 / 0.06),
+            0 8px 30px rgb(0 0 0 / 0.06);
+        box-sizing: border-box;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 1.0625rem;
+        font-variant-numeric: lining-nums tabular-nums;
+        line-height: 1.42;
+        margin: 2.5rem auto 4rem;
+        max-width: 50rem;
+        padding: 2.5rem 3.5rem 3.5rem;
+    }
 
-  .section-heading::before {
-    background: #c70039;
-    content: "";
-    height: 2px;
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-  }
+    a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
 
-  .section-heading span {
-    background: #faf9f6;
-    margin-left: 1.25rem;
-    padding: 0 0.75rem;
-    position: relative;
-  }
+    /* Toolbar (screen only) ---------------------------------------------- */
+    .toolbar {
+        align-items: center;
+        display: flex;
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        justify-content: space-between;
+        letter-spacing: 0.02em;
+        margin-bottom: 2rem;
+    }
+    .toolbar a {
+        color: var(--muted);
+    }
+    .toolbar button {
+        background: transparent;
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+        padding: 0.35rem 0.7rem;
+    }
+    .toolbar button:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+    }
 
-  .back-button {
-    color: rgb(216, 219, 223); /*rgb(74, 81, 91);*/
-    text-decoration: none;
-  }
-  .back-button:hover {
-    text-decoration: underline;
-    color: rgb(74, 81, 91);
-    cursor: pointer;
-  }
+    /* Masthead ------------------------------------------------------------ */
+    .masthead {
+        align-items: end;
+        border-bottom: 3px double var(--ink);
+        display: flex;
+        gap: 2rem;
+        justify-content: space-between;
+        padding-bottom: 1rem;
+    }
+
+    h1 {
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 2.6rem;
+        font-weight: 500;
+        letter-spacing: -0.005em;
+        line-height: 1;
+        margin: 0;
+    }
+
+    .tagline {
+        color: var(--muted);
+        font-size: 1.15rem;
+        font-style: italic;
+        margin: 0.35rem 0 0;
+    }
+
+    .contact {
+        font-size: 0.95rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        text-align: right;
+    }
+    .contact li {
+        margin: 0.1rem 0;
+    }
+
+    .label {
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+        margin-right: 0.6rem;
+        text-transform: uppercase;
+    }
+
+    /* Sections ------------------------------------------------------------ */
+    .block {
+        margin-top: 1.6rem;
+    }
+
+    h2 {
+        border-bottom: 1px solid var(--rule);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        margin: 0 0 0.8rem;
+        padding: 0 0 0.35rem var(--date-col);
+        text-transform: uppercase;
+    }
+
+    .row {
+        break-inside: avoid;
+        display: grid;
+        gap: 0 1.25rem;
+        grid-template-columns: calc(var(--date-col) - 1.25rem) 1fr;
+        margin-bottom: 0.95rem;
+    }
+    .row.tight {
+        margin-bottom: 0.45rem;
+    }
+
+    .when {
+        color: var(--muted);
+        font-size: 0.98rem;
+        padding-top: 0.05rem;
+        text-align: right;
+    }
+    .months {
+        display: block;
+        font-family: var(--sans);
+        font-size: 0.62rem;
+        letter-spacing: 0.03em;
+        line-height: 1.3;
+        margin-top: 0.15rem;
+        white-space: nowrap;
+    }
+
+    .what p {
+        margin: 0;
+    }
+
+    .what strong {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: 600;
+    }
+
+    .tag {
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        color: var(--muted);
+        color: rgb(164, 22, 26);
+        font-family: var(--sans);
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+        margin-left: 0.6rem;
+        padding: 0.05rem 0.35rem;
+        text-transform: uppercase;
+        vertical-align: 0.15em;
+    }
+
+    .where,
+    .context {
+        color: var(--muted);
+        font-style: italic;
+    }
+
+    ul {
+        margin: 0.25rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+    .what li {
+        margin: 0 0 0.15rem;
+        padding-left: 0.95rem;
+        position: relative;
+    }
+    /* Drawn with a border rather than a background: browsers skip backgrounds
+       when printing unless "Background graphics" is ticked, but always print borders. */
+    .what li::before {
+        border: 0.12rem solid var(--muted);
+        content: "";
+        height: 0;
+        left: 0.15rem;
+        position: absolute;
+        top: 0.62em;
+        width: 0;
+    }
+
+    .ref .me {
+        font-weight: 600;
+    }
+    .ref a {
+        color: var(--ink);
+        font-style: normal;
+    }
+    .ref a:hover {
+        color: var(--accent);
+    }
+
+    .company {
+        color: rgb(164, 22, 26);
+        //color: rgb(47, 90, 70);
+        font-weight: 500;
+        font-style: normal;
+    }
+
+    /* Small screens: stack the date above the content --------------------- */
+    @media (max-width: 640px) {
+        .sheet {
+            box-shadow: none;
+            margin: 0;
+            padding: 1.25rem 1rem 3rem;
+        }
+        .masthead {
+            align-items: start;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .contact {
+            text-align: left;
+        }
+        h2 {
+            padding-left: 0;
+        }
+        .row {
+            grid-template-columns: 1fr;
+        }
+        .when {
+            text-align: left;
+        }
+        .months {
+            display: none;
+        }
+    }
+
+    @media print {
+        .sheet {
+            background: #fff;
+            box-shadow: none;
+            font-size: 10pt;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+            margin: 0;
+            max-width: none;
+            line-height: 1.36;
+            padding: 12mm 16mm;
+        }
+        h2 {
+            break-after: avoid;
+            margin-bottom: 0.6rem;
+        }
+        .masthead {
+            padding-bottom: 0.7rem;
+        }
+        .block {
+            margin-top: 1.1rem;
+        }
+        .row {
+            margin-bottom: 0.7rem;
+        }
+        .row.tight {
+            margin-bottom: 0.3rem;
+        }
+        .toolbar {
+            display: none;
+        }
+        a {
+            color: var(--ink);
+        }
+    }
 </style>

@@ -1,6 +1,6 @@
 /**
- * Shared resume content, used by the resume page variants.
- * Dates are ISO-like strings ("2023-04" or "2019") so each page can format them its own way.
+ * Resume content, rendered by src/pages/resume.astro.
+ * Dates are ISO-like strings ("2023-04" or "2019"), formatted by the helpers at the bottom.
  */
 
 export interface Period {
@@ -50,17 +50,11 @@ export const person = {
   site: 'https://seang123.github.io',
 };
 
-export const summary =
-  'Computational neuroscientist working where biophysics meets machine learning. ' +
-  'For the past three years at Synaptica I have built methods to study ion channels, ' +
-  'from deep-learning models that classify the functional effect of single mutations ' +
-  'to fast Markov-model simulators.';
-
 export const education: Education[] = [
   {
     degree: 'Research MSc',
     field: 'Computational Neuroscience',
-    institution: 'Radboud University',
+    institution: 'Radboud University / Donders Institute',
     place: 'Nijmegen',
     honours: 'cum laude',
     period: { from: '2020', to: '2022' },
@@ -79,7 +73,7 @@ export const experience: Experience[] = [
     title: 'Researcher',
     company: 'Synaptica',
     kind: 'work',
-    period: { from: '2023-04', to: '2026-11' },
+    period: { from: '2023-05', to: '2026-11' },
     bullets: [
       'Published a peer-reviewed paper on predicting the functional effect of missense variants in ion-channel genes with a protein language model.',
       'Collaborated on a full-stack web application that serves as a community tool for standardizing medical reports on genetic mutations.',
