@@ -43,12 +43,40 @@ export interface Publication {
   doi: string;
 }
 
+export interface SkillGroup {
+  group: string;
+  items: string[];
+}
+
 export const person = {
   name: 'Seán Gies',
   tagline: 'Computational neuroscience & machine learning',
   github: 'https://github.com/seang123',
   site: 'https://seang123.github.io',
+  /** Shown in the resume header when set. Most resume parsers need an email to create a record. */
+  email: 'seanpgies@gmail.com',
+  /** City and country, e.g. 'Nijmegen, the Netherlands'. Shown in the resume header when set. */
+  location: 'Netherlands',
 };
+
+/** Keyword list for recruiters and resume parsers. Keep the terms people would search for. */
+export const skills: SkillGroup[] = [
+  { group: 'Programming', items: ['Python', 'C', 'Rust', 'JavaScript', 'SQL', 'Bash'] },
+  {
+    group: 'Machine learning',
+    items: ['JAX', 'PyTorch', 'Tensorflow', 'scikit-learn', 'Huggingface', 'Optax', 'Diffrax'],
+  },
+  {
+    group: 'Scientific computing',
+    items: ['Numpy', 'Pandas', 'Polars', 'Matplotlib', 'Jupyter', 'SciPy'],
+  },
+  {
+    group: 'Web',
+    items: ['Node.js', 'Vue', 'React', 'HTML/CSS', 'Astro', 'Nginx', 'Docker']
+  }
+  //{ group: 'Neuroscience data', items: ['fMRI', 'EEG', 'brain–computer interfaces'] },
+  //{ group: 'Cloud', items: ['AWS S3', 'Google Cloud Storage'] },
+];
 
 export const education: Education[] = [
   {

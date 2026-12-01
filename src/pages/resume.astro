@@ -13,6 +13,7 @@ import {
     experience,
     projects,
     publications,
+    skills,
     formatPeriod,
     year,
 } from "../data/resume";
@@ -39,6 +40,18 @@ const span = (from: string, to?: string) =>
                 <p class="tagline">{person.tagline}</p>
             </div>
             <ul class="contact">
+                {person.email && (
+                    <li>
+                        <span class="label">Email</span>
+                        <a href={`mailto:${person.email}`}>{person.email}</a>
+                    </li>
+                )}
+                {person.location && (
+                    <li>
+                        <span class="label">Based in</span>
+                        {person.location}
+                    </li>
+                )}
                 <li>
                     <span class="label">Web</span>
                     <a href={base}>seang123.github.io</a>
@@ -77,8 +90,8 @@ const span = (from: string, to?: string) =>
                     <div class="when">{p.year}</div>
                     <div class="what">
                         <p class="ref">
-                            <span class="me">Gies, S.</span>
-                            {p.authors.replace(/^Gies, S\./, "")}{" "}
+                            <span class="me">Gies, S.</span
+                            >{p.authors.replace(/^Gies, S\./, "")}{" "}
                             <a href={`https://doi.org/${p.doi}`}>{p.title}</a>.{" "}
                             <em>{p.journal}</em> {p.volume}, {p.pages}.
                         </p>
@@ -130,6 +143,18 @@ const span = (from: string, to?: string) =>
                                 <li>{b}</li>
                             ))}
                         </ul>
+                    </div>
+                </div>
+            ))}
+        </section>
+
+        <section class="block">
+            <h2>Skills</h2>
+            {skills.map((s) => (
+                <div class="row tight">
+                    <div class="when skill-group">{s.group}</div>
+                    <div class="what">
+                        <p>{s.items.join(", ")}</p>
                     </div>
                 </div>
             ))}
@@ -328,6 +353,12 @@ const span = (from: string, to?: string) =>
         margin: 0;
     }
 
+    .skill-group {
+        font-family: var(--sans);
+        font-size: 0.68rem;
+        line-height: 1.9;
+    }
+
     .what strong {
         font-family: inherit;
         font-size: inherit;
@@ -362,17 +393,19 @@ const span = (from: string, to?: string) =>
     .what li {
         margin: 0 0 0.15rem;
         padding-left: 0.95rem;
-        position: relative;
     }
-    /* Drawn with a border rather than a background: browsers skip backgrounds
-       when printing unless "Background graphics" is ticked, but always print borders. */
+    /* The dot is drawn with a border, not a background: browsers skip backgrounds
+       when printing unless "Background graphics" is ticked, but always print borders.
+       It sits inline in the padding instead of using position: absolute, because
+       positioned elements are painted last, which moved all bullet text to the end
+       of the PDF and detached it from its job for resume parsers. */
     .what li::before {
         border: 0.12rem solid var(--muted);
         content: "";
+        display: inline-block;
         height: 0;
-        left: 0.15rem;
-        position: absolute;
-        top: 0.62em;
+        margin: 0 0.56rem 0 -0.8rem;
+        vertical-align: 0.22em;
         width: 0;
     }
 
@@ -455,6 +488,14 @@ const span = (from: string, to?: string) =>
         }
         a {
             color: var(--ink);
+        }
+        /* Letter-spacing makes PDF text extract as "E D U C A T I O N", which
+           parsers don't recognise as a section name. Keep it on screen only. */
+        h2,
+        .label,
+        .tag,
+        .months {
+            letter-spacing: 0;
         }
     }
 </style>
