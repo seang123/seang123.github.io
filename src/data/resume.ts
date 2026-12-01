@@ -19,6 +19,7 @@ export interface Education {
 
 export interface Experience {
   title: string;
+  company?: string;
   /** Short qualifier shown under or beside the title. */
   context?: string;
   kind: 'work' | 'thesis';
@@ -75,23 +76,26 @@ export const education: Education[] = [
 
 export const experience: Experience[] = [
   {
-    title: 'Synaptica',
+    title: 'Researcher',
+    company: 'Synaptica',
     kind: 'work',
     period: { from: '2023-04', to: '2026-11' },
     bullets: [
       'Published a peer-reviewed paper on predicting the functional effect of missense variants in ion-channel genes with a protein language model.',
-      'Built a full-stack web application that serves as a community tool for standardizing medical reports on genetic mutations.',
-      'Developed a state-of-the-art JAX library for Markov-model simulation and optimization with black-box optimization algorithms.',
-      'Developed a biophysical neuron-optimization framework on the Arbor library for fast, GPU-based simulation.',
+      'Collaborated on a full-stack web application that serves as a community tool for standardizing medical reports on genetic mutations.',
+      'Developed a state-of-the-art JAX library for Markov-model simulation and optimization using black-box optimization algorithms.',
+      'Developed a biophysical neuron-optimization framework around the Arbor library for fast, GPU-based simulation.',
+      'Worked on a bioinformatics pipeline to extract and combine information across a range of primary source databases.'
     ],
   },
   {
     title: 'Research Assistant',
+    company: 'Donders Institute',
     kind: 'work',
     period: { from: '2020-05', to: '2022-12' },
     bullets: [
       'Collected fMRI data for an ongoing neuroimaging study.',
-      'Automated repetitive, time-consuming data entry, cleaning and transfer tasks.',
+      'Automated repetitive, time-consuming data entry, cleaning, and transfer tasks.',
       'Produced data reports on the progress of the study.',
     ],
   },
@@ -101,9 +105,8 @@ export const experience: Experience[] = [
     kind: 'thesis',
     period: { from: '2021-02', to: '2022-08' },
     bullets: [
-      'Trained state-of-the-art language models to generate natural-language descriptions of viewed stimuli from brain recordings.',
+      'Trained language models to generate natural-language descriptions of viewed stimuli from brain recordings.',
       'Designed dynamic-flow deep neural networks that combine vision and language processing.',
-      'Trained the models on large (> 50 GB) datasets.',
     ],
   },
   {
@@ -113,7 +116,6 @@ export const experience: Experience[] = [
     period: { from: '2019-09', to: '2020-01' },
     bullets: [
       'Implemented a Bayesian adaptive sampling method for optimal stimulus selection in experiments.',
-      'The method maximizes the information gained from each sample, reducing the number of trials needed for statistically significant results.',
     ],
   },
 ];
