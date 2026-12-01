@@ -152,12 +152,14 @@ const span = (from: string, to?: string) =>
 </Layout>
 
 <style is:global>
-    html {
+    /* :root, not html: it outranks the html rule in global.css, which can load
+       after this page's styles in production builds. */
+    :root {
         background: #ecebe7;
         font-size: 16px;
     }
     @media print {
-        html {
+        :root {
             background: #fff;
         }
         /* A zero page margin leaves the browser no room for its own header and
