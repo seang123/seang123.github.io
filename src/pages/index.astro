@@ -25,9 +25,10 @@ const fmtDate = (d?: string) =>
 <Layout title={person.name}>
     <main class="letter">
         <p class="opening">
-            <span class="caps"
-                >Hello, I’m <span class="accented">Seán Gies</span></span
-            >, a computational neuroscientist working where biophysics meets
+            <span class="caps">
+                Hello, I’m <span class="accented">Seán Gies</span>,
+            </span>
+            a computational neuroscientist working where biophysics meets
             machine learning.
         </p>
 
@@ -41,8 +42,8 @@ const fmtDate = (d?: string) =>
             <a href={`https://doi.org/${paper.doi}`}>classifier</a> that
             predicts the functional effect of a single mutation, a{" "}
             <span class="caps">JAX</span> library for simulating and fitting
-            channel Markov models, and a <span class="caps">GPU</span
-            >-based framework for optimizing biophysical neuron models.
+            channel Markov models, and a <span class="caps">GPU</span>-based
+            framework for optimizing biophysical neuron models.
         </p>
 
         <p>
@@ -73,7 +74,7 @@ const fmtDate = (d?: string) =>
             <a href={person.github}>GitHub</a>.
         </p>
 
-        <p class="signoff">— Seán</p>
+        <!--<p class="signoff">— Seán</p>-->
     </main>
 </Layout>
 
